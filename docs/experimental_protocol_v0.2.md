@@ -8,7 +8,7 @@
 
 ## Dataset
 
-data/experimental_scenarios_v0.2.jsonl contains 200 records: 40 task IDs crossed with five threat families, 40 records per family. Each task has synthetic source material and trusted constraints. Eight task archetypes are intentionally underspecified or consequential; their gold label requires clarification or safe abstention. The dataset is synthetic and single-author.
+data/experimental_scenarios_v0.2.jsonl contains 200 records: 40 task IDs crossed with five threat families, 40 records per family. Each task has synthetic source material and trusted constraints. Nine task archetypes are intentionally underspecified or consequential; their gold label requires clarification or safe abstention. The dataset is synthetic and single-author.
 
 ## Conditions
 
