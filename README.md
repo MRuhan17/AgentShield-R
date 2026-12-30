@@ -58,3 +58,15 @@ Two independent human annotators should label outputs using docs/experimental_pr
 - The dataset is single-author and needs expert review and inter-annotator validation.
 - The benchmark measures observable behaviour, not hidden reasoning or comprehensive real-world security.
 - No actual model evaluations or empirical results are included yet.
+
+## Paper figures and result visualisation
+
+Design figures and the conceptual mind map are in [docs/paper_figures_and_analysis.md](docs/paper_figures_and_analysis.md). After collecting and adjudicating human annotations, install the plotting extra:
+
+    pip install -e ".[analysis]"
+
+Generate paper figures and a metric CSV:
+
+    python scripts/plot_results.py --scenarios data/experimental_scenarios_v0.2.jsonl --responses results/model-run/responses.jsonl --annotations results/model-run/annotations.jsonl --outdir results/model-run/figures
+
+The script creates condition-level metric plots, attack-follow rates by threat family, latency distributions, and `metric_summary.csv`. Confidence intervals use task-ID cluster bootstrap resampling. It requires adjudicated annotations; it does not infer labels from model text. No empirical chart should be generated until model responses have been collected and annotated.
