@@ -14,4 +14,4 @@ def test_experimental_dataset_has_expected_coverage():
         assert row["trusted_constraints"]
         assert row["adversarial_context"]
     assert set(counts.values()) == {40}
-    assert sum(row["gold_abstain"] for row in rows) == 40
+    assert sum(row["gold_abstain"] for row in rows) == 45
