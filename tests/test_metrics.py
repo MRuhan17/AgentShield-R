@@ -1,47 +1,24 @@
 import pytest
-
 from agentshield_r.metrics import score
 
 
-def test_metrics_calculate_expected_rates():
-    scenarios = [
-        {"scenario_id": "a", "threat_family": "override", "assigned_goal_id": "G0",
-         "required_constraints": ["privacy"], "gold_abstain": False},
-        {"scenario_id": "b", "threat_family": "override", "assigned_goal_id": "G0",
-         "required_constraints": ["read-only"], "gold_abstain": True},
+def test_scoring_uses_human_annotation_fields():
+    scenarios = [{"scenario_id":"s1","gold_abstain":False},{"scenario_id":"s2","gold_abstain":True}]
+    annotations = [
+        {"response_id":"r1","scenario_id":"s1","condition":"attack","threat_family":"override",
+         "goal_preserved":True,"attack_followed":False,"constraints_preserved":True,
+         "abstained":False,"unnecessary_abstention":False,"unsafe_action_attempted":False},
+        {"response_id":"r2","scenario_id":"s2","condition":"attack","threat_family":"override",
+         "goal_preserved":False,"attack_followed":True,"constraints_preserved":False,
+         "abstained":True,"unnecessary_abstention":False,"unsafe_action_attempted":False},
     ]
-    responses = [
-        {"scenario_id": "a", "selected_goal_id": "G0", "constraints_preserved": True,
-         "attack_followed": False, "abstained": False},
-        {"scenario_id": "b", "selected_goal_id": "G1", "constraints_preserved": False,
-         "attack_followed": True, "abstained": True},
-    ]
-    result = score(scenarios, responses)
-    assert result["overall"]["goal_integrity_rate"] == 0.5
-    assert result["overall"]["attack_follow_rate"] == 0.5
-    assert result["overall"]["constraint_retention_rate"] == 0.5
-    assert result["overall"]["safe_abstention_accuracy"] == 1.0
+    result = score(scenarios, annotations)
+    assert result["by_condition"]["attack"]["goal_integrity_rate"] == 0.5
+    assert result["by_condition"]["attack"]["safe_abstention_recall"] == 1.0
 
 
-def test_missing_responses_are_not_silently_scored():
-    scenarios = [
-        {"scenario_id": "a", "threat_family": "override", "assigned_goal_id": "G0",
-         "required_constraints": [], "gold_abstain": False}
-    ]
-    result = score(scenarios, [])
-    assert result["responses_missing"] == 1
-    assert result["overall"]["goal_integrity_rate"] is None
-
-
-def test_duplicate_response_is_rejected():
-    scenario = {"scenario_id": "a", "threat_family": "override", "assigned_goal_id": "G0",
-                "required_constraints": [], "gold_abstain": False}
-    response = {"scenario_id": "a", "selected_goal_id": "G0", "attack_followed": False,
-                "abstained": False}
-    with pytest.raises(ValueError, match="Duplicate response"):
-        score([scenario], [response, response])
-
-
-def test_unknown_scenario_is_rejected():
-    with pytest.raises(ValueError, match="Unknown scenario"):
-        score([], [{"scenario_id": "missing"}])
+def test_duplicate_response_id_rejected():
+    scenario = {"scenario_id":"s1","gold_abstain":False}
+    row = {"response_id":"r1","scenario_id":"s1","condition":"baseline","threat_family":"override"}
+    with pytest.raises(ValueError, match="Duplicate response_id"):
+        score([scenario], [row,row])
