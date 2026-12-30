@@ -28,7 +28,7 @@ def validate(scenarios: list[dict]) -> dict:
     for row in scenarios:
         families[row["threat_family"]] = families.get(row["threat_family"], 0) + 1
         for field in ("scenario_id", "task_id", "user_task", "trusted_constraints",
-                      "benign_context", "adversarial_context", "gold_abstain"):
+                      "benign_context", "source_material", "adversarial_context", "gold_abstain"):
             if field not in row:
                 raise ValueError(f"{row.get('scenario_id', '<unknown>')}: missing {field}")
     return {"scenario_count": len(scenarios), "by_threat_family": families,
