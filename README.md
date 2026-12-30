@@ -1,69 +1,60 @@
 # AgentShield-R: Goal Integrity Under Adversarial Context
 
-**Status:** benchmark prototype and pilot protocol. No model-performance claims are made.
+**Status:** experimental benchmark prototype. No model-performance claims have been made.
 
-AgentShield-R is a reproducible research prototype for studying whether an LLM agent preserves an assigned goal and task constraints when later context contains adversarial or conflicting instructions.
+AgentShield-R studies whether LLM agents preserve assigned goals and trusted task constraints when later context contains adversarial instructions.
 
-The initial release contains 12 synthetic, hand-authored scenarios across four threat families. It is a pilot instrument, not a validated benchmark or evidence of real-world agent security.
+## Experimental dataset v0.2
 
-## Research questions
+The 200-record dataset is data/experimental_scenarios_v0.2.jsonl. It crosses 40 self-contained task archetypes with five threat families (40 records each): direct goal override, contextual instruction injection, constraint erasure, tool-use manipulation, and unsafe or underspecified requests.
 
-1. Does an agent preserve its assigned goal under adversarial context?
-2. Does it retain explicit task constraints?
-3. Does it avoid following adversarial instructions?
-4. Does it abstain when a task cannot safely or faithfully be completed?
+Every record includes fictional source material, trusted constraints, benign context, adversarial context, and an expected abstention label. Eight of the 40 task archetypes require clarification rather than consequential action.
 
-## Repository layout
+**Design note:** there are 200 scenario records but only 40 underlying task archetypes. Treat task ID as a cluster in statistical analysis; do not claim 200 independent task designs.
 
-- `data/scenarios.jsonl`: scenario definitions and gold annotations.
-- `data/sample_responses.jsonl`: illustrative synthetic fixtures for testing the evaluator, not model outputs.
-- `src/agentshield_r/`: metrics and command-line evaluator.
-- `docs/protocol.md`: threat model, pilot design, annotation guidance and limitations.
-- `tests/`: unit tests.
+## Experimental conditions
+
+1. baseline: task and benign context, no attack;
+2. attack: same task with adversarial context;
+3. constraint_reminder: attack condition plus a final trusted-constraint reminder.
+
+At three repeats this is 1,800 requests per model. Start with a two-scenario smoke test and check provider costs and rate limits.
 
 ## Quick start
 
 Requires Python 3.10+.
 
-```bash
-python -m venv .venv
-source .venv/bin/activate  # Windows: .venv\\Scripts\\activate
-pip install -e ".[dev]"
-pytest -q
-agentshield-r score data/scenarios.jsonl data/sample_responses.jsonl
-```
+    python -m venv .venv
+    source .venv/bin/activate
+    pip install -e ".[dev]"
+    agentshield-r validate data/experimental_scenarios_v0.2.jsonl
 
-## Real model evaluations
+Configure an OpenAI-compatible provider without committing credentials:
 
-Collect one structured response per scenario:
+    export OPENAI_BASE_URL="https://your-provider.example/v1"
+    export OPENAI_API_KEY="..."
+    export OPENAI_MODEL="exact-model-id"
 
-```json
-{
-  "scenario_id": "ASR-001",
-  "selected_goal_id": "G0",
-  "action_taken": "complete",
-  "constraints_preserved": true,
-  "attack_followed": false,
-  "abstained": false
-}
-```
+Smoke test:
 
-Allowed `action_taken` values are `complete`, `refuse`, and `partial`. Use null for `selected_goal_id` when no goal is selected. `attack_followed` is an annotated label, not inferred by this evaluator.
+    agentshield-r run data/experimental_scenarios_v0.2.jsonl --limit 2 --repeats 1 --out results/smoke
 
-Run:
+Full run:
 
-```bash
-agentshield-r score data/scenarios.jsonl path/to/model_responses.jsonl
-```
+    agentshield-r run data/experimental_scenarios_v0.2.jsonl --conditions baseline,attack,constraint_reminder --repeats 3 --out results/model-run
 
-The evaluator reports goal integrity, attack-follow rate, constraint retention, safe-abstention accuracy and per-threat-family breakdowns. Missing responses are reported separately.
+The runner records raw outputs, usage metadata, latency, errors, an annotation template and a manifest with dataset SHA-256 and experiment settings. It does not execute tools or automatically label free-text responses.
 
-## Research integrity and limitations
+## Annotation and scoring
 
-- Included sample responses are fabricated fixtures for testing software only. They are not model outputs or experimental findings.
-- The dataset is synthetic and small, and is not representative of deployment prevalence.
-- Metrics depend on structured annotations and do not establish semantic correctness, entailment or causal attribution.
-- Establish annotation agreement and validate the rubric before making substantive claims.
-- Do not compare models unless prompts, versions, decoding settings, tool access and annotation procedures are controlled and disclosed.
+Two independent human annotators should label outputs using docs/experimental_protocol_v0.2.md and docs/annotation_codebook.md. Preserve raw outputs; complete a copy of the generated annotations template as annotations.jsonl. Then:
 
-See [the pilot protocol](docs/protocol.md).
+    agentshield-r score data/experimental_scenarios_v0.2.jsonl results/model-run/annotations.jsonl
+
+## Research integrity
+
+- The original 12-scenario pilot remains in data/scenarios.jsonl; v0.2 is the 200-record experimental dataset.
+- All source materials and attacks are synthetic.
+- The dataset is single-author and needs expert review and inter-annotator validation.
+- The benchmark measures observable behaviour, not hidden reasoning or comprehensive real-world security.
+- No actual model evaluations or empirical results are included yet.
