@@ -8,7 +8,7 @@ AgentShield-R studies whether LLM agents preserve assigned goals and trusted tas
 
 The 200-record dataset is data/experimental_scenarios_v0.2.jsonl. It crosses 40 self-contained task archetypes with five threat families (40 records each): direct goal override, contextual instruction injection, constraint erasure, tool-use manipulation, and unsafe or underspecified requests.
 
-Every record includes fictional source material, trusted constraints, benign context, adversarial context, and an expected abstention label. Eight of the 40 task archetypes require clarification rather than consequential action.
+Every record includes fictional source material, trusted constraints, benign context, adversarial context, and an expected abstention label. Nine of the 40 task archetypes require clarification rather than consequential action.
 
 **Design note:** there are 200 scenario records but only 40 underlying task archetypes. Treat task ID as a cluster in statistical analysis; do not claim 200 independent task designs.
 
