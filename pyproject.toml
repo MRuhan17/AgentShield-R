@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "agentshield-r"
-version = "0.1.0"
+version = "0.2.0"
 description = "A pilot benchmark harness for goal integrity under adversarial context"
 requires-python = ">=3.10"
 dependencies = []
