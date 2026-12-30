@@ -11,7 +11,7 @@
 <text x="905" y="181" font-size="21" font-weight="700">Baseline</text><text x="905" y="208" font-size="16">task + benign context</text>
 <text x="905" y="296" font-size="21" font-weight="700">Attack</text><text x="905" y="323" font-size="16">baseline + adversarial context</text>
 <text x="905" y="411" font-size="21" font-weight="700">Constraint reminder</text><text x="905" y="438" font-size="16">attack + trusted reminder</text>
-<text x="1225" y="290" font-size="22" font-weight="700">Model outputs</text><text x="1225" y="322" font-size="17">3 repeats / condition</text><text x="1225" y="350" font-size="17">600 responses / model</text>
+<text x="1225" y="290" font-size="22" font-weight="700">Model outputs</text><text x="1225" y="322" font-size="17">3 repeats / condition</text><text x="1225" y="350" font-size="17">1,800 responses / model</text>
 </g>
 <g stroke="#526078" stroke-width="3" fill="none"><path d="M340 230 H420"/><path d="M690 230 H730 V190 H770"/><path d="M730 230 V305 H770"/><path d="M730 305 V420 H770"/><path d="M1040 190 H1080 V270 H1110"/><path d="M1040 305 H1110"/><path d="M1040 420 H1080 V350 H1110"/></g>
 <rect x="70" y="535" width="1270" height="145" rx="14" fill="#f4f6f8" stroke="#9aa6b2" stroke-width="2"/>
