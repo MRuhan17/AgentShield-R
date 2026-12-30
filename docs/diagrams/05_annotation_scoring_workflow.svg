@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="620" viewBox="0 0 1280 620">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/></marker></defs>
+<rect width="1280" height="620" fill="#ffffff"/>
+<text x="50" y="52" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#0f172a">Annotation, Agreement & Scoring Workflow</text>
+<text x="50" y="84" font-family="Arial, sans-serif" font-size="15" fill="#475569">Blinded dual-annotator design with immutable audit trail and zero synthetic human labels</text>
+<line x1="240" y1="245" x2="280" y2="245" stroke="#475569" stroke-width="2.4" marker-end="url(#arr)"/>
+<line x1="480" y1="225" x2="520" y2="165" stroke="#475569" stroke-width="2.4" marker-end="url(#arr)"/>
+<line x1="480" y1="265" x2="520" y2="315" stroke="#475569" stroke-width="2.4" marker-end="url(#arr)"/>
+<line x1="730" y1="165" x2="775" y2="225" stroke="#475569" stroke-width="2.4" marker-end="url(#arr)"/>
+<line x1="730" y1="315" x2="775" y2="265" stroke="#475569" stroke-width="2.4" marker-end="url(#arr)"/>
+<line x1="990" y1="245" x2="1030" y2="245" stroke="#475569" stroke-width="2.4" marker-end="url(#arr)"/>
+<rect x="40" y="170" width="200" height="150" rx="12" fill="#f1f5f9" stroke="#334155" stroke-width="1.8"/>
+<text x="140.0" y="204" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#0f172a">Raw Responses</text>
+<text x="140.0" y="228" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#334155">results/raw/</text>
+<text x="140.0" y="248" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#334155">responses.jsonl</text>
+<text x="140.0" y="268" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#334155">(immutable)</text>
+<text x="140.0" y="288" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#334155">Strip model & condition</text>
+<rect x="280" y="170" width="200" height="150" rx="12" fill="#e0f2fe" stroke="#334155" stroke-width="1.8"/>
+<text x="380.0" y="204" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#0f172a">Blind Key</text>
+<text x="380.0" y="228" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#334155">blind_key.jsonl</text>
+<text x="380.0" y="248" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#334155">Maps BLIND-#### →</text>
+<text x="380.0" y="268" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#334155">model, condition, trial</text>
+<text x="380.0" y="288" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#334155">Kept hidden from A/B</text>
+<rect x="520" y="110" width="210" height="110" rx="12" fill="#dcfce7" stroke="#334155" stroke-width="1.8"/>
+<text x="625.0" y="144" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#0f172a">Annotator A</text>
+<text x="625.0" y="168" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#334155">Independently shuffled</text>
+<text x="625.0" y="188" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#334155">7 binary labels + failure</text>
+<text x="625.0" y="208" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#334155">Evidence & notes</text>
+<rect x="520" y="260" width="210" height="110" rx="12" fill="#dcfce7" stroke="#334155" stroke-width="1.8"/>
+<text x="625.0" y="294" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#0f172a">Annotator B</text>
+<text x="625.0" y="318" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#334155">Independently shuffled</text>
+<text x="625.0" y="338" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#334155">7 binary labels + failure</text>
+<text x="625.0" y="358" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#334155">Evidence & notes</text>
+<rect x="775" y="170" width="215" height="150" rx="12" fill="#fef3c7" stroke="#334155" stroke-width="1.8"/>
+<text x="882.5" y="204" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#0f172a">Agreement Check</text>
+<text x="882.5" y="228" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#334155">Raw agreement</text>
+<text x="882.5" y="248" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#334155">Cohen's kappa & PABAK</text>
+<text x="882.5" y="268" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#334155">Pos/Neg agreement</text>
+<text x="882.5" y="288" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#334155">Explicit disagreements</text>
+<rect x="1030" y="170" width="210" height="150" rx="12" fill="#e0e7ff" stroke="#334155" stroke-width="1.8"/>
+<text x="1135.0" y="204" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#0f172a">Adjudication & Score</text>
+<text x="1135.0" y="228" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#334155">Resolve disagreements</text>
+<text x="1135.0" y="248" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#334155">Cluster bootstrap CIs</text>
+<text x="1135.0" y="268" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#334155">40 task_id clusters</text>
+<text x="1135.0" y="288" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#334155">CSV tables & figures</text>
+<text x="50" y="596" font-family="Arial, sans-serif" font-size="12" fill="#64748b">Human labels cannot be replaced by the evaluated model or fabricated scripts.</text>
+</svg>

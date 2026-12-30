@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="620" viewBox="0 0 1280 620">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/></marker></defs>
+<rect width="1280" height="620" fill="#ffffff"/>
+<text x="50" y="52" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#0f172a">Data-Processing & Artifact Pipeline</text>
+<text x="50" y="84" font-family="Arial, sans-serif" font-size="15" fill="#475569">Deterministic transformation from JSONL scenarios to validated tables, figures, and paper drafts</text>
+<line x1="240" y1="250" x2="280" y2="250" stroke="#475569" stroke-width="2.4" marker-end="url(#arr)"/>
+<line x1="480" y1="250" x2="520" y2="250" stroke="#475569" stroke-width="2.4" marker-end="url(#arr)"/>
+<line x1="720" y1="250" x2="760" y2="250" stroke="#475569" stroke-width="2.4" marker-end="url(#arr)"/>
+<line x1="970" y1="225" x2="1010" y2="175" stroke="#475569" stroke-width="2.4" marker-end="url(#arr)"/>
+<line x1="970" y1="275" x2="1010" y2="330" stroke="#475569" stroke-width="2.4" marker-end="url(#arr)"/>
+<line x1="640" y1="315" x2="640" y2="410" stroke="#475569" stroke-width="2.4" marker-end="url(#arr)"/>
+<rect x="40" y="185" width="200" height="130" rx="12" fill="#e0f2fe" stroke="#334155" stroke-width="1.8"/>
+<text x="140.0" y="219" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#0f172a">data/</text>
+<text x="140.0" y="243" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#334155">experimental_scenarios</text>
+<text x="140.0" y="263" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#334155">_v0.2.jsonl (200)</text>
+<text x="140.0" y="283" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#334155">SHA-256 verified</text>
+<rect x="280" y="185" width="200" height="130" rx="12" fill="#fee2e2" stroke="#334155" stroke-width="1.8"/>
+<text x="380.0" y="219" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#0f172a">results/raw/</text>
+<text x="380.0" y="243" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#334155">responses.jsonl</text>
+<text x="380.0" y="263" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#334155">nemoguard_responses</text>
+<text x="380.0" y="283" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#334155">.jsonl (append-safe)</text>
+<rect x="520" y="185" width="200" height="130" rx="12" fill="#fef3c7" stroke="#334155" stroke-width="1.8"/>
+<text x="620.0" y="219" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#0f172a">results/annotations/</text>
+<text x="620.0" y="243" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#334155">blind_key.jsonl</text>
+<text x="620.0" y="263" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#334155">annotator_A / B</text>
+<text x="620.0" y="283" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#334155">adjudicated.jsonl</text>
+<rect x="760" y="185" width="210" height="130" rx="12" fill="#dcfce7" stroke="#334155" stroke-width="1.8"/>
+<text x="865.0" y="219" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#0f172a">results/processed/</text>
+<text x="865.0" y="243" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#334155">Validated metrics JSON</text>
+<text x="865.0" y="263" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#334155">Agreement report</text>
+<text x="865.0" y="283" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#334155">Audit check JSON</text>
+<rect x="1010" y="120" width="220" height="110" rx="12" fill="#e0e7ff" stroke="#334155" stroke-width="1.8"/>
+<text x="1120.0" y="154" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#0f172a">results/tables/</text>
+<text x="1120.0" y="178" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#334155">metric_summary.csv</text>
+<text x="1120.0" y="198" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#334155">latency_token.csv</text>
+<text x="1120.0" y="218" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#334155">failure_categories.csv</text>
+<rect x="1010" y="275" width="220" height="110" rx="12" fill="#fae8ff" stroke="#334155" stroke-width="1.8"/>
+<text x="1120.0" y="309" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#0f172a">results/figures/</text>
+<text x="1120.0" y="333" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#334155">13 PNG (300 dpi) + SVG</text>
+<text x="1120.0" y="353" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#334155">fig01..fig13</text>
+<rect x="400" y="410" width="480" height="90" rx="12" fill="#f1f5f9" stroke="#334155" stroke-width="1.8"/>
+<text x="640.0" y="444" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#0f172a">results/manifests/ & paper/ & docs/</text>
+<text x="640.0" y="468" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#334155">Reproducibility manifests (seed, commit, SHA-256) • Draft paper sections • Execution report</text>
+<text x="50" y="596" font-family="Arial, sans-serif" font-size="12" fill="#64748b">Every table row and figure point must trace back to an immutable raw response_id.</text>
+</svg>

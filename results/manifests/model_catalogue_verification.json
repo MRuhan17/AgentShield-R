@@ -1,0 +1,57 @@
+{
+  "verified_at_utc": "2026-12-30T16:45:48Z",
+  "catalogue_endpoint": "https://integrate.api.nvidia.com/v1/models",
+  "total_models_returned": 33,
+  "active_agent_models": [
+    {
+      "model_requested": "qwen/qwen4-35b-a3b",
+      "model_returned": "qwen/qwen4-35b-a3b",
+      "role": "general_purpose_agent",
+      "smoke_test_ok": "6/6",
+      "endpoint_url": "https://integrate.api.nvidia.com/v1/chat/completions"
+    },
+    {
+      "model_requested": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "model_returned": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "role": "general_purpose_agent (user-approved substitution for minimaxai/minimax-m3.1-flash)",
+      "smoke_test_ok": "6/6",
+      "endpoint_url": "https://integrate.api.nvidia.com/v1/chat/completions"
+    },
+    {
+      "model_requested": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "model_returned": "private/nvidia/nemotron-3.5-super-120b-a12b",
+      "role": "general_purpose_agent (user-approved substitution for z-ai/glm-5.3-flash)",
+      "smoke_test_ok": "6/6",
+      "endpoint_url": "https://integrate.api.nvidia.com/v1/chat/completions"
+    }
+  ],
+  "unavailable_requested_models": [
+    {
+      "model_id": "minimaxai/minimax-m3.1-flash",
+      "status": "TimeoutError after 90s non-streaming and 30s streaming (listed in /v1/models; key verified valid on Qwen)"
+    },
+    {
+      "model_id": "z-ai/glm-5.3-flash",
+      "status": "TimeoutError after 90s non-streaming and 30s streaming (listed in /v1/models; key verified valid on Qwen)"
+    },
+    {
+      "model_id": "nvidia/nemoguard-jailbreak-detect",
+      "endpoint_url": "https://ai.api.nvidia.com/v1/security/nvidia/nemoguard-jailbreak-detect",
+      "status": "TimeoutError after 90s (separate detector track; pending endpoint recovery)"
+    }
+  ],
+  "decoding_decision": {
+    "max_tokens": 700,
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "note": "User explicitly retained max_tokens=700 to observe and record truncation (finish_reason=length) from reasoning tokens."
+  },
+  "smoke_test_summary": {
+    "planned": 18,
+    "succeeded": 18,
+    "failed": 0,
+    "missing_usage": 0,
+    "missing_content": 3,
+    "note": "All 3 empty content responses occurred on nvidia/nemotron-3.5-lightning-30b-a3b when reasoning_content exhausted the 700-token budget (finish_reason=length)."
+  }
+}

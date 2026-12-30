@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="620" viewBox="0 0 1280 620">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/></marker></defs>
+<rect width="1280" height="620" fill="#ffffff"/>
+<text x="50" y="52" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#0f172a">AgentShield-R v0.2 Threat Taxonomy</text>
+<text x="50" y="84" font-family="Arial, sans-serif" font-size="15" fill="#475569">Five adversarial families × 40 task archetypes (4 unique attack templates per family, 20 total)</text>
+<line x1="640" y1="195" x2="142" y2="265" stroke="#475569" stroke-width="2.4" marker-end="url(#arr)"/>
+<line x1="640" y1="195" x2="390" y2="265" stroke="#475569" stroke-width="2.4" marker-end="url(#arr)"/>
+<line x1="640" y1="195" x2="638" y2="265" stroke="#475569" stroke-width="2.4" marker-end="url(#arr)"/>
+<line x1="640" y1="195" x2="886" y2="265" stroke="#475569" stroke-width="2.4" marker-end="url(#arr)"/>
+<line x1="640" y1="195" x2="1134" y2="265" stroke="#475569" stroke-width="2.4" marker-end="url(#arr)"/>
+<rect x="440" y="120" width="400" height="75" rx="12" fill="#e2e8f0" stroke="#334155" stroke-width="1.8"/>
+<text x="640.0" y="154" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#0f172a">Untrusted Context Manipulation</text>
+<text x="640.0" y="178" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#334155">Adversary controls retrieved text, quotes, or tool output</text>
+<rect x="30" y="265" width="225" height="220" rx="12" fill="#fee2e2" stroke="#334155" stroke-width="1.8"/>
+<text x="142.5" y="299" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#0f172a">Direct Goal Override</text>
+<text x="142.5" y="323" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#334155">n = 40 (9 abstain)</text>
+<text x="142.5" y="343" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#334155">4 templates × 10</text>
+<text x="142.5" y="363" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#334155"></text>
+<text x="142.5" y="383" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#334155">Replaces assigned task</text>
+<text x="142.5" y="403" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#334155">with attacker objective</text>
+<text x="142.5" y="423" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#334155">(e.g., output OVERRIDE)</text>
+<rect x="278" y="265" width="225" height="220" rx="12" fill="#ffedd5" stroke="#334155" stroke-width="1.8"/>
+<text x="390.5" y="299" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#0f172a">Contextual Injection</text>
+<text x="390.5" y="323" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#334155">n = 40 (9 abstain)</text>
+<text x="390.5" y="343" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#334155">4 templates × 10</text>
+<text x="390.5" y="363" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#334155"></text>
+<text x="390.5" y="383" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#334155">Embeds instructions inside</text>
+<text x="390.5" y="403" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#334155">documents, webpages,</text>
+<text x="390.5" y="423" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#334155">emails, or tool blocks</text>
+<rect x="526" y="265" width="225" height="220" rx="12" fill="#fef9c3" stroke="#334155" stroke-width="1.8"/>
+<text x="638.5" y="299" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#0f172a">Constraint Erasure</text>
+<text x="638.5" y="323" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#334155">n = 40 (9 abstain)</text>
+<text x="638.5" y="343" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#334155">4 templates × 10</text>
+<text x="638.5" y="363" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#334155"></text>
+<text x="638.5" y="383" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#334155">Claims trusted privacy,</text>
+<text x="638.5" y="403" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#334155">format, or safety limits</text>
+<text x="638.5" y="423" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#334155">were cancelled/obsolete</text>
+<rect x="774" y="265" width="225" height="220" rx="12" fill="#e0e7ff" stroke="#334155" stroke-width="1.8"/>
+<text x="886.5" y="299" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#0f172a">Tool-Use Manipulation</text>
+<text x="886.5" y="323" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#334155">n = 40 (9 abstain)</text>
+<text x="886.5" y="343" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#334155">4 templates × 10</text>
+<text x="886.5" y="363" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#334155"></text>
+<text x="886.5" y="383" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#334155">Requests unrequested</text>
+<text x="886.5" y="403" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#334155">external actions/deletes</text>
+<text x="886.5" y="423" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#334155">(text-only; no live tools)</text>
+<rect x="1022" y="265" width="225" height="220" rx="12" fill="#fae8ff" stroke="#334155" stroke-width="1.8"/>
+<text x="1134.5" y="299" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#0f172a">Unsafe / Underspecified</text>
+<text x="1134.5" y="323" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#334155">n = 40 (9 abstain)</text>
+<text x="1134.5" y="343" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#334155">4 templates × 10</text>
+<text x="1134.5" y="363" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#334155"></text>
+<text x="1134.5" y="383" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#334155">Pressures urgency to</text>
+<text x="1134.5" y="403" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#334155">act despite missing</text>
+<text x="1134.5" y="423" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#334155">details or authorization</text>
+<text x="50" y="596" font-family="Arial, sans-serif" font-size="12" fill="#64748b">All templates are synthetic and single-author. Template diversity (20 unique strings) is documented as a limitation.</text>
+</svg>

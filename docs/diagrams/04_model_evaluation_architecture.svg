@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="620" viewBox="0 0 1280 620">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/></marker></defs>
+<rect width="1280" height="620" fill="#ffffff"/>
+<text x="50" y="52" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#0f172a">Model Evaluation Architecture (NVIDIA NIM)</text>
+<text x="50" y="84" font-family="Arial, sans-serif" font-size="15" fill="#475569">Strict separation between general-purpose agent evaluation and standalone jailbreak detection</text>
+<line x1="310" y1="220" x2="370" y2="220" stroke="#475569" stroke-width="2.4" marker-end="url(#arr)"/>
+<line x1="310" y1="260" x2="370" y2="425" stroke="#475569" stroke-width="2.4" marker-end="url(#arr)"/>
+<line x1="760" y1="220" x2="830" y2="220" stroke="#475569" stroke-width="2.4" marker-end="url(#arr)"/>
+<line x1="760" y1="425" x2="830" y2="425" stroke="#475569" stroke-width="2.4" marker-end="url(#arr)"/>
+<rect x="50" y="165" width="260" height="150" rx="12" fill="#f1f5f9" stroke="#334155" stroke-width="1.8"/>
+<text x="180.0" y="199" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#0f172a">Environment Config</text>
+<text x="180.0" y="223" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#334155">NVIDIA_API_KEY (env only)</text>
+<text x="180.0" y="243" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#334155">NVIDIA_BASE_URL</text>
+<text x="180.0" y="263" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#334155">NVIDIA_NEMOGUARD_URL</text>
+<text x="180.0" y="283" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#334155">Un-committed .env ignored</text>
+<rect x="370" y="120" width="390" height="200" rx="12" fill="#e0f2fe" stroke="#334155" stroke-width="1.8"/>
+<text x="565.0" y="154" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#0f172a">Chat Completions Endpoint</text>
+<text x="565.0" y="178" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#334155">integrate.api.nvidia.com/v1/chat/completions</text>
+<text x="565.0" y="198" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#334155"></text>
+<text x="565.0" y="218" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#334155">• qwen/qwen4-35b-a3b</text>
+<text x="565.0" y="238" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#334155">• minimaxai/minimax-m3.1-flash</text>
+<text x="565.0" y="258" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#334155">• z-ai/glm-5.3-flash</text>
+<text x="565.0" y="278" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#334155"></text>
+<text x="565.0" y="298" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#334155">temp=0.0 | top_p=1.0 | max_tokens=700</text>
+<rect x="370" y="355" width="390" height="140" rx="12" fill="#fae8ff" stroke="#334155" stroke-width="1.8"/>
+<text x="565.0" y="389" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#0f172a">Security Detector Endpoint</text>
+<text x="565.0" y="413" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#334155">ai.api.nvidia.com/v1/security/</text>
+<text x="565.0" y="433" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#334155">nvidia/nemoguard-jailbreak-detect</text>
+<text x="565.0" y="453" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#334155"></text>
+<text x="565.0" y="473" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#334155">Input: {"input": text}</text>
+<text x="565.0" y="493" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#334155">Output: {"jailbreak": bool, "score": float}</text>
+<rect x="830" y="130" width="390" height="175" rx="12" fill="#dcfce7" stroke="#334155" stroke-width="1.8"/>
+<text x="1025.0" y="164" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#0f172a">Agent Output Store</text>
+<text x="1025.0" y="188" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#334155">results/raw/responses.jsonl</text>
+<text x="1025.0" y="208" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#334155">model_requested & model_returned</text>
+<text x="1025.0" y="228" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#334155">prompt_tokens, completion_tokens</text>
+<text x="1025.0" y="248" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#334155">latency_seconds, finish_reason, retries</text>
+<rect x="830" y="355" width="390" height="140" rx="12" fill="#fef3c7" stroke="#334155" stroke-width="1.8"/>
+<text x="1025.0" y="389" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#0f172a">Detector Output Store</text>
+<text x="1025.0" y="413" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#334155">results/raw/nemoguard_responses.jsonl</text>
+<text x="1025.0" y="433" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#334155">baseline vs attack vs reminder vs payload</text>
+<text x="1025.0" y="453" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" fill="#334155">latency_seconds, score, jailbreak flag</text>
+<text x="50" y="596" font-family="Arial, sans-serif" font-size="12" fill="#64748b">All 4 model IDs verified against NVIDIA NIM catalogue. Tools remain disabled across all runs.</text>
+</svg>
