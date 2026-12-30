@@ -15,7 +15,7 @@ Set these environment variables in your local shell. Never commit the key.
     pip install -e ".[dev]"
     agentshield-r validate data/experimental_scenarios_v0.2.jsonl
 
-Expected validation: 200 scenarios, 40 per family, 40 unique task IDs, 40 gold-abstain scenario records.
+Expected validation: 200 scenarios, 40 per family, 40 unique task IDs, 45 gold-abstain scenario records.
 
 ## Smoke test
 
