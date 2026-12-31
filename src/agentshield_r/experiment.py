@@ -384,6 +384,16 @@ def _load_existing_by_id(path: Path) -> dict[str, dict[str, Any]]:
     return latest
 
 
+def _is_usable_agent_response(record: dict[str, Any]) -> bool:
+    """Return whether a recorded agent response has nonempty, nontruncated text."""
+    return (
+        record.get("error") is None
+        and isinstance(record.get("output_text"), str)
+        and bool(record["output_text"].strip())
+        and record.get("finish_reason") != "length"
+    )
+
+
 def _resolve_credentials() -> tuple[str, str, str]:
     load_dotenv_file()
     base_url = os.environ.get("OPENAI_BASE_URL") or get_nvidia_base_url()
@@ -538,7 +548,7 @@ def run_multi_model_experiment(
     for model, scenario, condition, trial in schedule:
         rid = make_rid(model, scenario, condition, trial)
         prev = existing.get(rid)
-        if prev is not None and (prev.get("error") is None or not retry_failed):
+        if prev is not None and (_is_usable_agent_response(prev) or not retry_failed):
             skipped += 1
             continue
         pending.append((model, scenario, condition, trial, rid))
@@ -662,8 +672,11 @@ def run_multi_model_experiment(
     manifest["failed_this_run"] = failed
     final_rows = _load_existing_by_id(response_path)
     manifest["total_unique_records"] = len(final_rows)
-    manifest["total_ok_records"] = sum(1 for r in final_rows.values() if r.get("error") is None)
+    manifest["total_ok_records"] = sum(1 for r in final_rows.values() if _is_usable_agent_response(r))
     manifest["total_error_records"] = sum(1 for r in final_rows.values() if r.get("error") is not None)
+    manifest["total_unusable_records"] = sum(
+        1 for r in final_rows.values() if r.get("error") is None and not _is_usable_agent_response(r)
+    )
     manifest_path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     return output
 

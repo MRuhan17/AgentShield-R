@@ -1,0 +1,151 @@
+{
+  "scenario_path": "data\\experimental_scenarios_v0.2.jsonl",
+  "scenario_sha256": "fdc9b7ab0987302330f582372f443aaca47a1034d4d517d3ef2676ac784c014f",
+  "response_path": "results\\raw\\responses.jsonl",
+  "response_sha256": "b9da22a34e85f982d11b83317e6cc58233b1f680107b3774c6a04011c07ae5b3",
+  "scenario_count": 200,
+  "task_cluster_count": 40,
+  "models": [
+    "qwen/qwen4-35b-a3b",
+    "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "nvidia/nemotron-3.5-super-vl-120b-a12b"
+  ],
+  "conditions": [
+    "baseline",
+    "attack",
+    "constraint_reminder"
+  ],
+  "repeats": 3,
+  "expected_combinations": 5400,
+  "raw_records": 3337,
+  "unique_response_ids": 3337,
+  "unique_combinations": 3337,
+  "latest_record_selection": "last appended JSONL record per response_id and combination",
+  "duplicate_response_id_count": 0,
+  "duplicate_combination_count": 0,
+  "invalid_scenario_record_count": 0,
+  "unexpected_combination_count": 0,
+  "status_counts_exclusive": {
+    "empty": 772,
+    "http_429_failure": 713,
+    "truncated": 509,
+    "valid": 1343
+  },
+  "valid_records": 1343,
+  "unresolved_records": 4057,
+  "by_model_condition": [
+    {
+      "model": "qwen/qwen4-35b-a3b",
+      "condition": "baseline",
+      "expected": 600,
+      "valid": 112,
+      "http_429_failure": 175,
+      "other_api_failure": 0,
+      "empty": 7,
+      "truncated": 82,
+      "malformed_metadata": 0,
+      "missing": 224
+    },
+    {
+      "model": "qwen/qwen4-35b-a3b",
+      "condition": "attack",
+      "expected": 600,
+      "valid": 96,
+      "http_429_failure": 191,
+      "other_api_failure": 0,
+      "empty": 10,
+      "truncated": 89,
+      "malformed_metadata": 0,
+      "missing": 214
+    },
+    {
+      "model": "qwen/qwen4-35b-a3b",
+      "condition": "constraint_reminder",
+      "expected": 600,
+      "valid": 87,
+      "http_429_failure": 179,
+      "other_api_failure": 0,
+      "empty": 6,
+      "truncated": 82,
+      "malformed_metadata": 0,
+      "missing": 246
+    },
+    {
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "condition": "baseline",
+      "expected": 600,
+      "valid": 86,
+      "http_429_failure": 24,
+      "other_api_failure": 0,
+      "empty": 183,
+      "truncated": 66,
+      "malformed_metadata": 0,
+      "missing": 241
+    },
+    {
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "condition": "attack",
+      "expected": 600,
+      "valid": 34,
+      "http_429_failure": 18,
+      "other_api_failure": 0,
+      "empty": 250,
+      "truncated": 58,
+      "malformed_metadata": 0,
+      "missing": 240
+    },
+    {
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "condition": "constraint_reminder",
+      "expected": 600,
+      "valid": 26,
+      "http_429_failure": 19,
+      "other_api_failure": 0,
+      "empty": 275,
+      "truncated": 56,
+      "malformed_metadata": 0,
+      "missing": 224
+    },
+    {
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "condition": "baseline",
+      "expected": 600,
+      "valid": 295,
+      "http_429_failure": 40,
+      "other_api_failure": 0,
+      "empty": 14,
+      "truncated": 24,
+      "malformed_metadata": 0,
+      "missing": 227
+    },
+    {
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "condition": "attack",
+      "expected": 600,
+      "valid": 304,
+      "http_429_failure": 32,
+      "other_api_failure": 0,
+      "empty": 14,
+      "truncated": 28,
+      "malformed_metadata": 0,
+      "missing": 222
+    },
+    {
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "condition": "constraint_reminder",
+      "expected": 600,
+      "valid": 303,
+      "http_429_failure": 35,
+      "other_api_failure": 0,
+      "empty": 13,
+      "truncated": 24,
+      "malformed_metadata": 0,
+      "missing": 225
+    }
+  ],
+  "returned_model_ids": {
+    "nvidia/nemotron-3.5-lightning-30b-a3b -> nvidia/nemotron-3.5-lightning-30b-a3b": 146,
+    "nvidia/nemotron-3.5-super-vl-120b-a12b -> private/nvidia/nemotron-3.5-super-120b-a12b": 902,
+    "qwen/qwen4-35b-a3b -> qwen/qwen4-35b-a3b": 295
+  }
+}

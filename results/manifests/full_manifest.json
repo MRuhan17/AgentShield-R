@@ -44,5 +44,25 @@
   },
   "responses_sha256": "b9da22a34e85f982d11b83317e6cc58233b1f680107b3774c6a04011c07ae5b3",
   "annotations_template_sha256": "29640e06f51043270f248c833ce459dac299e1d012fc4860d12271a7b2956dc8",
-  "output_note": "Partial run. Preserve all raw records. 429 rows are provider rate-limit failures, not model outputs. Resume with --retry-failed after resolving provider limits. Annotation template contains one blank record per response ID."
+  "output_note": "Partial run. Preserve all raw records. 429 rows are provider rate-limit failures, not model outputs. Resume with --retry-failed after resolving provider limits. Annotation template contains one blank record per response ID.",
+  "latest_reconciliation": {
+    "response_file_sha256": "b9da22a34e85f982d11b83317e6cc58233b1f680107b3774c6a04011c07ae5b3",
+    "expected_combinations": 5400,
+    "raw_records": 3337,
+    "valid_records": 1343,
+    "http_429_failures": 713,
+    "empty_records": 772,
+    "truncated_records": 509,
+    "missing_combinations": 2063,
+    "duplicate_response_ids": 0,
+    "duplicate_combinations": 0,
+    "classification_precedence": [
+      "API failure",
+      "empty",
+      "truncated",
+      "valid",
+      "missing"
+    ],
+    "audited_on_utc_date": "2026-12-31"
+  }
 }

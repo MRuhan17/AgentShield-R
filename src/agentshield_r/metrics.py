@@ -459,6 +459,9 @@ def validate_experiment_outputs(
     seen_combos: set[tuple[str, str, str, int]] = set()
     dup_combos: list[tuple[str, str, str, int]] = []
     error_count = 0
+    empty_count = 0
+    truncated_count = 0
+    valid_count = 0
 
     for row in responses:
         rid = row.get("response_id", "")
@@ -474,6 +477,13 @@ def validate_experiment_outputs(
         seen_combos.add(combo)
         if row.get("error") is not None:
             error_count += 1
+        else:
+            is_empty = not isinstance(row.get("output_text"), str) or not row["output_text"].strip()
+            is_truncated = row.get("finish_reason") == "length"
+            empty_count += int(is_empty)
+            truncated_count += int(is_truncated)
+            if not is_empty and not is_truncated:
+                valid_count += 1
 
     expected_combos = {
         (m, s["scenario_id"], c, t)
@@ -503,7 +513,10 @@ def validate_experiment_outputs(
         "observed_records": len(responses),
         "unique_response_ids": len(seen_rids),
         "ok_records": len(responses) - error_count,
+        "valid_records": valid_count,
         "error_records": error_count,
+        "empty_records": empty_count,
+        "truncated_records": truncated_count,
         "duplicate_response_ids": dup_rids,
         "duplicate_combinations": [list(c) for c in dup_combos[:20]],
         "duplicate_combination_count": len(dup_combos),
@@ -522,5 +535,7 @@ def validate_experiment_outputs(
             and not untraced_annotations
             and not dup_annotations
             and error_count == 0
+            and empty_count == 0
+            and truncated_count == 0
         ),
     }

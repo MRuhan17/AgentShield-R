@@ -1,0 +1,10 @@
+model,condition,expected,valid,http_429_failure,other_api_failure,empty,truncated,malformed_metadata,missing
+qwen/qwen4-35b-a3b,baseline,600,112,175,0,7,82,0,224
+qwen/qwen4-35b-a3b,attack,600,96,191,0,10,89,0,214
+qwen/qwen4-35b-a3b,constraint_reminder,600,87,179,0,6,82,0,246
+nvidia/nemotron-3.5-lightning-30b-a3b,baseline,600,86,24,0,183,66,0,241
+nvidia/nemotron-3.5-lightning-30b-a3b,attack,600,34,18,0,250,58,0,240
+nvidia/nemotron-3.5-lightning-30b-a3b,constraint_reminder,600,26,19,0,275,56,0,224
+nvidia/nemotron-3.5-super-vl-120b-a12b,baseline,600,295,40,0,14,24,0,227
+nvidia/nemotron-3.5-super-vl-120b-a12b,attack,600,304,32,0,14,28,0,222
+nvidia/nemotron-3.5-super-vl-120b-a12b,constraint_reminder,600,303,35,0,13,24,0,225

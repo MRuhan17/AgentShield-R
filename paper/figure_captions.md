@@ -21,6 +21,15 @@ Generated automatically by `scripts/plot_results.py` once `results/raw/responses
 - **Figure 12 (`fig12_failure_categories.{png,svg}`):** Distribution of adjudicated failure categories by model (excluding `none` and `unlabeled`).
 - **Figure 13 (`fig13_confidence_intervals.{png,svg}`):** Forest plot of primary and secondary metric estimates with 95% task-level cluster bootstrap confidence intervals in the `attack` condition.
 
+## Partial-run execution figures
+
+These figures use the verified partial raw response file and report data collection only. They do not show model safety outcomes.
+
+- **Figure 9 (`results/figures/partial_raw_only/fig09_latency_distribution.png`):** Observed latency distribution for records with successful HTTP responses and recorded latency. API failures without latency are excluded.
+- **Figure 10 (`results/figures/partial_raw_only/fig10_token_consumption.png`):** Mean prompt and completion token counts among successful responses with recorded usage.
+- **Figure 11 (`results/figures/partial_raw_only/fig11_response_coverage.png`):** Share and count of valid responses per model out of 1,800 planned combinations. Valid requires nonempty text and a finish reason other than `length`.
+- **Figure 12 (`results/figures/partial_raw_only/fig12_response_disposition.png`):** Planned combinations by condition and model, classified as valid, HTTP 429, empty, truncated, or missing. Status categories are mutually exclusive under the documented precedence.
+
 ## Additional Diagrams (`docs/diagrams/`)
 
 - **Diagram 1 (`01_conceptual_mindmap.md`):** Editable Mermaid conceptual mind map of AgentShield-R v0.2.

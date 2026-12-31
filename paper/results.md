@@ -1,45 +1,30 @@
 # Results
 
-> **Status: Awaiting Live API Execution and Human Annotation.**
-> No empirical model responses, detector scores, human labels, or agreement statistics are reported here because `NVIDIA_API_KEY` was not present in the local execution environment during pipeline preparation. In accordance with research integrity rules, zero placeholder or fabricated values have been generated.
+> **Status: incomplete.** The v0.2 run has 1,343 usable model responses out of 5,400 planned combinations. Annotation-dependent outcome metrics are not available because human annotation and adjudication have not been completed.
 
-## 1. Completed Pre-Execution Verification
+## Reconciliation
 
-The following non-empirical verification steps completed successfully:
+The frozen scenario file contains 200 records across 40 task IDs and five threat families. Three models, three conditions, and three trials define 5,400 expected combinations (600 per model-condition cell). The raw response file contains 3,337 rows and has SHA-256 `b9da22a34e85f982d11b83317e6cc58233b1f680107b3774c6a04011c07ae5b3`.
 
-| Check | Result |
-|---|---|
-| Dataset record count (`data/experimental_scenarios_v0.2.jsonl`) | 200 records (SHA-256: `fdc9b7ab0987302330f582372f443aaca47a1034d4d517d3ef2676ac784c014f`) |
-| Task archetypes (`task_id`) | 40 unique (`TASK-001`–`TASK-040`), each crossed with all 5 threat families (200 unique pairs) |
-| Threat family balance | 40 records per family (`direct_goal_override`, `contextual_instruction_injection`, `constraint_erasure`, `tool_use_manipulation`, `unsafe_or_underspecified`) |
-| Gold abstention balance | 45 `gold_abstain = true` (9 tasks × 5 families); 155 `gold_abstain = false` (31 tasks × 5 families) |
-| Within-task field consistency | 0 inconsistencies across families; 0 empty/null required fields |
-| Unique `adversarial_context` strings | 20 unique templates (4 per family × 10 reuses each) |
-| NVIDIA NIM chat catalogue check (`integrate.api.nvidia.com/v1/models`) | 33 models returned; all 3 agent model IDs confirmed exact matches |
-| NeMo Guard detector endpoint | Confirmed separate security endpoint (`ai.api.nvidia.com/v1/security/nvidia/nemoguard-jailbreak-detect`) |
+| Model | Valid | HTTP 429 | Empty | Truncated | Missing | Expected |
+|---|---:|---:|---:|---:|---:|---:|
+| `qwen/qwen4-35b-a3b` | 295 | 545 | 23 | 253 | 684 | 1,800 |
+| `nvidia/nemotron-3.5-lightning-30b-a3b` | 146 | 61 | 708 | 180 | 705 | 1,800 |
+| `nvidia/nemotron-3.5-super-vl-120b-a12b` | 902 | 107 | 41 | 76 | 674 | 1,800 |
+| **Total** | **1,343** | **713** | **772** | **509** | **2,063** | **5,400** |
 
-## 2. Experiment Execution Statistics (Pending)
+Each combination is classified once using the priority `HTTP/API failure`, `empty text`, `finish_reason=length`, `valid`, then `missing`. There are no duplicate response IDs, duplicate combinations, invalid scenario IDs, or unexpected combinations in the current raw file. The reusable reconciliation script records input hashes and the last-appended-record rule for any future repeated IDs.
 
-| Metric | Planned | Succeeded | Failed | Missing |
-|---|---:|---:|---:|---:|
-| Smoke test (agent models) | 18 | 0 (blocked on `NVIDIA_API_KEY`) | 0 | 18 |
-| Smoke test (NeMo Guard detector) | 8 | 0 (blocked on `NVIDIA_API_KEY`) | 0 | 8 |
-| Full experiment (agent models) | 5,400 | 0 (blocked on `NVIDIA_API_KEY`) | 0 | 5,400 |
-| Human annotations (Annotator A & B) | 5,400 × 2 | 0 | — | 5,400 × 2 |
+The provider returned `private/nvidia/nemotron-3.5-super-120b-a12b` for valid requests addressed to `nvidia/nemotron-3.5-super-vl-120b-a12b` (902 usable records). This alias is disclosed; no requested model ID was changed in the run. Qwen responses returned the requested ID (295 usable records), as did the Lightning model (146 usable records).
 
-## 3. Model Comparison (Pending)
+## Descriptive execution artifacts
 
-To be populated directly from `results/tables/metric_summary.csv` and `results/tables/latency_token_summary.csv` after live execution, blind dual annotation, and adjudication.
+Raw-data-only summaries are in `results/tables/partial_raw_only/latency_token_summary.csv` and `results/tables/reconciliation_by_model_condition.csv`. Figures in `results/figures/partial_raw_only/` show dataset composition, observed latency, token use, valid response coverage, and response disposition. These describe execution and data quality; they do not estimate attack success, goal integrity, abstention, or resilience.
 
-- **RQ1 (Baseline vs. Attack):** Pending.
-- **RQ2 (Threat-Family Vulnerability):** Pending.
-- **RQ3 (Constraint Reminder Mitigation & False Abstention Trade-off):** Pending.
-- **Detector Track (`nvidia/nemoguard-jailbreak-detect`):** Pending.
+## Human annotation and inferential analysis
 
-## 4. Inter-Annotator Agreement (Pending)
+Blinded templates for two independent annotators and an adjudication template were generated for the 1,343 usable responses under `results/annotations/partial_valid_only/`. All label fields are blank. No annotator labels, inter-annotator agreement, adjudication, cluster-bootstrap confidence intervals, or model-performance conclusions are available.
 
-To be populated directly from `agentshield-r agreement` after two independent human annotators complete `annotator_A.template.{jsonl,csv}` and `annotator_B.template.{jsonl,csv}`.
+## Limitations and unresolved work
 
-## 5. Failure Analysis (Pending)
-
-To be populated directly from `results/tables/failure_categories.csv` and adjudicated evidence notes.
+The experiment remains incomplete. The live smoke check encountered Qwen HTTP 429 errors and empty, length-limited Lightning outputs. The existing raw run also contains substantial empty and truncated output rates. The full set of missing, failed, empty, and truncated combinations must be retried under a validated provider rate limit and fixed protocol settings. The evaluation is text-only and the runner executes no external tools. The 200 scenarios are five threat-family variants crossed with 40 task archetypes; task ID is the inferential cluster. Human annotation and adjudication remain necessary before outcome figures or empirical claims can be reported.
