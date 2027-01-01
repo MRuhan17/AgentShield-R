@@ -2,12 +2,14 @@
 
 ## 1. Environment Configuration
 
-Copy `.env.example` to `.env` (`.env` is git-ignored) and supply a newly generated `NVIDIA_API_KEY` (`nvapi-...`). The verified model IDs configured in `.env.example` and `src/agentshield_r/config.py` are:
+Copy `.env.example` to `.env` (`.env` is git-ignored) and supply an `NVIDIA_API_KEY` (`nvapi-...`). The model IDs listed there are historical defaults, not the set used in the reconciled run:
 
 - `AGENTSHIELD_MODEL_QWEN=qwen/qwen4-35b-a3b`
 - `AGENTSHIELD_MODEL_MINIMAX=minimaxai/minimax-m3.1-flash`
 - `AGENTSHIELD_MODEL_GLM=z-ai/glm-5.3-flash`
 - `AGENTSHIELD_MODEL_NEMOGUARD=nvidia/nemoguard-jailbreak-detect`
+
+The reconciled run requested `qwen/qwen4-35b-a3b`, `nvidia/nemotron-3.5-lightning-30b-a3b`, and `nvidia/nemotron-3.5-super-vl-120b-a12b`. MiniMax and GLM were substituted with the Nemotron models after endpoint probes timed out. For valid Super responses the provider returned alias `private/nvidia/nemotron-3.5-super-120b-a12b`. Pass the exact requested IDs explicitly with `run-multi --models ...`; see `paper/methods.md`.
 
 Credentials are read strictly from environment variables (or untracked local `.env`). They are never printed, logged, or stored in manifests or error messages (`_safe_error_text` redacts the key string if echoed by an exception).
 
@@ -42,5 +44,5 @@ Every run writes a JSON manifest capturing: `package_version`, `git_commit`, `da
 ```powershell
 python -m agentshield_r.cli validate data/experimental_scenarios_v0.2.jsonl
 python -m agentshield_r.cli validate-results data/experimental_scenarios_v0.2.jsonl results/raw/responses.jsonl --annotations results/annotations/adjudicated.jsonl
-python -m unittest discover -s tests
+python -m pytest -q
 ```
