@@ -7,7 +7,15 @@
 The benchmark provides a structured collection of synthetic scenarios designed to examine how language models respond to conflicting instructions, manipulated contexts, and potentially unsafe requests.
 
 ---
+## Publication
 
+**Paper:** AgentShield-R: Evaluating the Resilience of Large Language Model Agents to Adversarial Instruction Conflicts
+
+**DOI:** [10.5281/zenodo.25897659](https://doi.org/10.5281/zenodo.25897659)
+
+**Zenodo:** https://zenodo.org/records/25897659
+
+---
 ## Research Status
 
 | Component | Status |
