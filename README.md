@@ -207,3 +207,14 @@ AgentShield-R is intended for research and evaluation of language-model-based ag
 The benchmark is not a certification of model safety, and its current experimental results should not be interpreted as a validated ranking of model security or resilience.
 
 **Experimental execution is closed. Behavioural annotation and validation remain pending.**
+
+---
+
+## Licensing
+
+- **Source Code:** MIT License. See [LICENSE](LICENSE).
+- **Benchmark Dataset:** Creative Commons Attribution 4.0 International (CC BY 4.0). See [LICENSE-DATA](LICENSE-DATA).
+
+The research paper is distributed separately under the licence specified in its Zenodo record.
+
+Please provide appropriate attribution when using or redistributing AgentShield-R materials.
