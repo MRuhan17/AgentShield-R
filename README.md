@@ -1,4 +1,5 @@
 # AgentShield-R
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25897659.svg)](https://doi.org/10.5281/zenodo.25897659)
 
 ### Evaluating the Resilience of Large Language Model Agents to Adversarial Instruction Conflicts
 
