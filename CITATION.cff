@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use AgentShield-R, please cite this work."
+title: "AgentShield-R: Evaluating the Resilience of Large Language Model Agents to Adversarial Instruction Conflicts"
+authors:
+  - family-names: Mulla
+    given-names: Ruhulalemeen
+    affiliation: Evalyze Labs
+doi: 10.5281/zenodo.25897659
+url: https://github.com/Evalyze-Labs/AgentShield-R
+type: article
